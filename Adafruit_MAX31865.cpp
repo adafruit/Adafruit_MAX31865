@@ -312,6 +312,21 @@ uint16_t Adafruit_MAX31865::readRTD(void) {
   return rtd;
 }
 
+/**************************************************************************/
+/*!
+    @brief Read the latest raw 16-bit value from the RTD_REG in continuous
+    mode, without waiting. Call enableBias(true) and autoConvert(true) first
+    and allow about 75 ms for the first conversion. After that a new value is
+    ready about every 17 ms (60 Hz filter) or 20 ms (50 Hz filter).
+    @return The raw unsigned 16-bit value, NOT temperature! Use
+    calculateTemperature() to convert it
+*/
+/**************************************************************************/
+uint16_t Adafruit_MAX31865::readRTDContinuous(void) {
+  // remove fault
+  return readRegister16(MAX31865_RTDMSB_REG) >> 1;
+}
+
 /**********************************************/
 
 uint8_t Adafruit_MAX31865::readRegister8(uint8_t addr) {
